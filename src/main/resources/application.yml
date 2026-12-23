@@ -1,0 +1,21 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    # 락 대기를 MySQL 기본값 50초에서 5초로 줄인다. 빨리 실패해야 커넥션이 빨리 돌아온다.
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:hotspot}?useSSL=false&allowPublicKeyRetrieval=true&sessionVariables=innodb_lock_wait_timeout=5
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:local-only}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+toss:
+  secret-key: ${TOSS_SECRET_KEY:test_sk_dummy}
